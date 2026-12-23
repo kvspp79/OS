@@ -1,0 +1,18 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Audit & temporary outputs
+*.jsonl
+.env

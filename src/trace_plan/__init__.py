@@ -1,0 +1,131 @@
+"""TRACE-Plan: Noise-Aware LLM Planning with Z3 Verification and Adaptive Replanning."""
+
+from trace_plan.audit import AuditLogger, AuditRecord
+from trace_plan.benchmarks import (
+    BenchmarkCase,
+    BenchmarkCategory,
+    build_benchmark_suite,
+    build_prose_benchmark_suite,
+)
+from trace_plan.clarifier import (
+    ClarificationAnswer,
+    ClarificationItem,
+    ClarificationReport,
+    apply_clarifications,
+    check_clarifications,
+)
+from trace_plan.eval import (
+    BaselineSystem,
+    BenchmarkReport,
+    ExtractionAccuracy,
+    WithoutVsWithZ3Entry,
+    compute_extraction_metrics,
+    format_report_markdown,
+    format_without_vs_with_z3_markdown,
+    run_benchmark_comparison,
+    run_without_vs_with_z3_comparison,
+)
+from trace_plan.extractor import ExtractionResult, extract_plan_request
+from trace_plan.llm import GeminiClient, LLMClient, MockLLMClient, OpenAICompatibleClient
+from trace_plan.normalizer import NormalizedInput, capture_and_normalize
+from trace_plan.pipeline import (
+    PipelineOutcome,
+    PipelineStatus,
+    resume_with_clarifications,
+    run_trace_plan,
+)
+from trace_plan.repair import (
+    ConflictDiagnosis,
+    RepairOutcome,
+    detect_silent_relaxation,
+    diagnose_unsat,
+    run_bounded_repair,
+)
+from trace_plan.replan import (
+    ReplanEvent,
+    ReplanEventType,
+    ReplanOutcome,
+    ScheduleSnapshot,
+    apply_replan_event,
+    create_initial_snapshot,
+)
+from trace_plan.schema import (
+    AvailabilityWindow,
+    Dependency,
+    DependencyType,
+    DurationSpec,
+    IntervalPolicy,
+    PlanRequest,
+    Resource,
+    ScheduleEntry,
+    ScheduleResult,
+    SolverStatus,
+    Task,
+    TimeUnit,
+    TraceableValue,
+    ValidationReport,
+)
+from trace_plan.solver import solve_plan
+from trace_plan.validator import validate_schedule
+
+__all__ = [
+    "AuditLogger",
+    "AuditRecord",
+    "AvailabilityWindow",
+    "BaselineSystem",
+    "BenchmarkCase",
+    "BenchmarkCategory",
+    "BenchmarkReport",
+    "ClarificationAnswer",
+    "ClarificationItem",
+    "ClarificationReport",
+    "ConflictDiagnosis",
+    "Dependency",
+    "DependencyType",
+    "DurationSpec",
+    "ExtractionAccuracy",
+    "ExtractionResult",
+    "GeminiClient",
+    "IntervalPolicy",
+    "LLMClient",
+    "MockLLMClient",
+    "NormalizedInput",
+    "OpenAICompatibleClient",
+    "PipelineOutcome",
+    "PipelineStatus",
+    "PlanRequest",
+    "RepairOutcome",
+    "ReplanEvent",
+    "ReplanEventType",
+    "ReplanOutcome",
+    "Resource",
+    "ScheduleEntry",
+    "ScheduleResult",
+    "ScheduleSnapshot",
+    "SolverStatus",
+    "Task",
+    "TimeUnit",
+    "TraceableValue",
+    "ValidationReport",
+    "WithoutVsWithZ3Entry",
+    "apply_clarifications",
+    "apply_replan_event",
+    "build_benchmark_suite",
+    "build_prose_benchmark_suite",
+    "capture_and_normalize",
+    "check_clarifications",
+    "compute_extraction_metrics",
+    "create_initial_snapshot",
+    "detect_silent_relaxation",
+    "diagnose_unsat",
+    "extract_plan_request",
+    "format_report_markdown",
+    "format_without_vs_with_z3_markdown",
+    "resume_with_clarifications",
+    "run_benchmark_comparison",
+    "run_bounded_repair",
+    "run_trace_plan",
+    "run_without_vs_with_z3_comparison",
+    "solve_plan",
+    "validate_schedule",
+]
